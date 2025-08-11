@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Roblox Joiner</title>
+</head>
+<body>
+<script>
+  // Get query params from URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const placeId = urlParams.get("placeId");
+  const gameInstanceId = urlParams.get("gameInstanceId");
+
+  if (placeId && gameInstanceId) {
+    // roblox:// protocol link
+    const robloxLink = `roblox://placeId=${placeId}&gameInstanceId=${gameInstanceId}`;
+    
+    // Attempts to open Roblox
+    window.location.href = robloxLink;
+
+    // Also show a manual join link in case auto redirect fails
+    document.write(`<h1>Click to join game</h1>`);
+    document.write(`<p><a href="${robloxLink}">${robloxLink}</a></p>`);
+  } else {
+    document.write("<h1>Missing placeId or gameInstanceId</h1>");
+  }
+</script>
+</body>
+</html>
